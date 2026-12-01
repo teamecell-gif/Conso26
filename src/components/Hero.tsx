@@ -57,7 +57,7 @@ export default function Hero() {
                     className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12 animate-fade-up"
                     style={{ animationDelay: "0.3s" }}
                 >
-                    Ignite your entrepreneurial spark at Central India's Largest Management Festival.
+                    Ignite your entrepreneurial spark at Central India&apos;s Largest Management Festival.
                 </p>
 
                 {/* Buttons */}

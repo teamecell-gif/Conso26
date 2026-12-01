@@ -5,9 +5,22 @@
   --foreground: #ffffff;
   --conso-red: #FF2E2E;
   --conso-red-dark: #D00000;
+  --surface: #0e0e0e;
+  --surface-raised: #161616;
+  --muted: #a3a3a3;
   
-  --font-inter: var(--font-inter);
-  --font-space: var(--font-space);
+  /* Cursor coordinates for specular lighting */
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+
+  /* Feature 13: Offline-safe Typography Tokens */
+  --font-sans: "Plus Jakarta Sans", "Geist", "Inter", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Syne", "Clash Display", "Cabinet Grotesk", "Barlow Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-inter: var(--font-sans);
+  --font-space: var(--font-display);
+  --font-manrope: var(--font-sans);
+  --font-barlow: var(--font-display);
 }
 
 @theme inline {
@@ -18,6 +31,7 @@
   
   --font-sans: var(--font-inter);
   --font-display: var(--font-space);
+  --font-mono: var(--font-mono);
 }
 
 body {
@@ -27,36 +41,86 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Utilities */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+h1, h2, h3, h4, .font-display { 
+  font-family: var(--font-display), var(--font-barlow), sans-serif; 
+}
+code, .font-mono { 
+  font-family: var(--font-mono), monospace; 
 }
 
-.text-gradient {
-  background: linear-gradient(to right, #ffffff, #999999);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+::selection { 
+  background: var(--conso-red); 
+  color: white; 
+}
+:focus-visible { 
+  outline: 2px solid var(--conso-red); 
+  outline-offset: 3px; 
+}
+
+/* Glassmorphism & Cyber Accents */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(255, 46, 46, 0.5);
+  text-shadow: 0 0 25px rgba(255, 46, 46, 0.6);
 }
 
+.box-glow-red {
+  box-shadow: 0 0 35px rgba(255, 46, 46, 0.25);
+}
+
+/* Fluid Marquee Animations */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 35s linear infinite;
+}
+
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Fade In & Up */
 @keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -69,17 +133,58 @@ body {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Pulsing Red Glow */
 @keyframes pulseGlow {
-  0% {
-    box-shadow: 0 0 20px rgba(255,0,0,0.35), 0 0 35px rgba(255,0,0,0.25);
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 46, 46, 0.3), 0 0 40px rgba(255, 46, 46, 0.15);
   }
   50% {
-    box-shadow: 0 0 55px rgba(255,0,0,0.95), 0 0 95px rgba(255,0,0,0.7);
-  }
-  100% {
-    box-shadow: 0 0 20px rgba(255,0,0,0.35), 0 0 35px rgba(255,0,0,0.25);
+    box-shadow: 0 0 50px rgba(255, 46, 46, 0.7), 0 0 80px rgba(255, 46, 46, 0.4);
   }
 }
+
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Hide Scrollbar */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ambient motion keyframes */
+@keyframes meshFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes meshFloatReverse {
+  0% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-25px, 35px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1.05); }
+}
+
+.animate-mesh {
+  animation: meshFloat 18s ease-in-out infinite alternate;
+}
+
+.animate-mesh-reverse {
+  animation: meshFloatReverse 22s ease-in-out infinite alternate;
+}
+
+/* Feature 14: Specular Border 1px Class */
+.specular-border {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: #242424;
+}
+

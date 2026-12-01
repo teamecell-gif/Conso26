@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 const events = [
@@ -137,17 +136,6 @@ export default function Events() {
                                 </div>
 
                                 <div className="flex items-center gap-4 mb-3">
-                                    {event.logo ? (
-                                        <div className="relative h-10 w-20 shrink-0">
-                                            <Image
-                                                src={event.logo}
-                                                alt={`${event.title} logo`}
-                                                fill
-                                                className="object-contain"
-                                                sizes="80px"
-                                            />
-                                        </div>
-                                    ) : null}
                                     <h3 className="text-2xl font-bold group-hover:text-conso-red transition-colors">
                                         {event.title}
                                     </h3>

@@ -1,165 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+import Link from "next/link";
+import { speakers } from "@/lib/speakers";
 
-const speakers = [
-    {
-        name: "Dr. Kiran Bedi",
-        role: "24th Lt. Governor",
-        org: "Puducherry",
-        image: "/kiran.webp",
-    },
-    {
-        name: "Vikas Aggarwal",
-        role: "Cofounder & Angel Investor",
-        org: "FWC & Ola",
-        image: "/vikas.webp",
-    },
-    {
-        name: "Pranav Koshal",
-        role: "Associate",
-        org: "Kalaari Capital",
-        image: "/pranav.webp",
-    },
-    {
-        name: "Rajeev Suri",
-        role: "Managing Partner",
-        org: "Orios Venture Partners",
-        image: "/rajeev.webp",
-    },
-    {
-        name: "Vishwajeet Sinha",
-        role: "Chief Marketing Officer",
-        org: "Meesho",
-    },
-    {
-        name: "Adityan Kayalakal",
-        role: "Senior Director",
-        org: "Byju's",
-    },
-    {
-        name: "Sanket Narkar",
-        role: "Chief Marketing Officer",
-        org: "PhysicsWallah",
-    },
-    {
-        name: "Tridha Choudhury",
-        role: "Actress",
-        image: "/tridha.webp",
-    },
-    {
-        name: "Jimmy Mistry",
-        role: "Chairman & MD",
-        org: "Della Group",
-    },
-    {
-        name: "Lt. Gen Satish Dua",
-        role: "Corps Commander",
-        org: "Surgical Strike, URI",
-    },
-    {
-        name: "Simon Taufel",
-        role: "Former Cricket Umpire",
-        org: "International Cricket Council",
-        image: "/simon.webp",
-    },
-    {
-        name: "Aman Dhattarwal",
-        role: "Founder of Apni Kaksha & Apna College",
-        org: "YouTube, 7M+ subscribers",
-        image: "/aman.webp",
-    },
-    {
-        name: "Anil Swarup",
-        role: "Former IAS Officer",
-        org: "Former Lit. Sec of India",
-    },
-    {
-        name: "Pankhuri Gidwani",
-        role: "Miss Grand India International",
-        org: "2018",
-        image: "/pankhuri.webp",
-    },
-    {
-        name: "Divya Ganesh",
-        role: "Partner",
-        org: "McKinsey & Company",
-    },
-    {
-        name: "Nandu Giriyapur",
-        role: "Managing Director",
-        org: "Deloitte Company",
-        image: "/nandu.webp",
-    },
-    {
-        name: "Sharad Somani",
-        role: "Executive Director",
-        org: "KPMG, Singapore",
-        image: "/sharad.webp",
-    },
-    {
-        name: "Shirish Andhare",
-        role: "Director & Head of Product",
-        org: "Twitter",
-    },
-    {
-        name: "Ravi Batulla",
-        role: "Head Merchant Acquiring Solutions",
-        org: "Wimbo",
-    },
-    {
-        name: "Jatin Sapru",
-        role: "Television Presenter",
-        org: "Star Sports",
-    },
-    {
-        name: "Santosh Panpaliya",
-        role: "Senior Vice President & Head HR",
-        org: "Global Delivery at Infosys",
-    },
-    {
-        name: "Karan Shah",
-        role: "Founder & CEO",
-        org: "IIDE - The Digital School",
-    },
-    {
-        name: "Harsh Goela",
-        role: "Co-Founder",
-        org: "Goela School of Finance LLP",
-    },
-    {
-        name: "Satish Krishnan",
-        role: "Former MD & Head",
-        org: "Standard Chartered Bank",
-    },
-    {
-        name: "Nitin Bawankule",
-        role: "Director and Head",
-        org: "Digital Native Business, AWS India",
-    },
-    {
-        name: "Somdutta Singh",
-        role: "Founder & CEO",
-        org: "Assiduus Global",
-    },
-    {
-        name: "Ashwani Lohani",
-        role: "Chief Executive Officer",
-        org: "GMR Group",
-        image: "/ashwani.webp",
-    },
-    {
-        name: "Sohrab Sitaram",
-        role: "Co-Founder & Director",
-        org: "Keventers",
-        image: "/sohrab.webp",
-    },
-    {
-        name: "Anurag Batra",
-        role: "Chairman & Editor in Chief",
-        org: "BW Businessworld",
-    },
-];
 
 function getInitials(name: string) {
     return name
@@ -218,8 +62,9 @@ export default function SpeakersPage() {
                         Previous <span className="text-conso-red">Speakers</span>
                     </h1>
                     <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-                        Icons and innovators who have shared the Consortium stage.
+                        Speakers and guests from E-Cell VNIT programmes.
                     </p>
+                    <Link href="/#speakers" className="mt-4 inline-block underline underline-offset-4">View the summit portrait archive</Link>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">

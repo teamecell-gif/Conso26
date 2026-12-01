@@ -456,7 +456,7 @@ export default function TeamPage() {
                         Meet the <span className="text-conso-red">Team</span>
                     </h1>
                     <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                        The minds behind Central India's Largest Management Festival.
+                        The minds behind Central India&apos;s Largest Management Festival.
                     </p>
                 </div>
 
