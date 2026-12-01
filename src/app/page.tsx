@@ -27,13 +27,20 @@ const eventPhotographs: Record<string, { image: string; caption: string }> = {
   "render-io": { image: "render-emblem", caption: "A designer explains an emblem at Render.ico, Consortium ’24." }
 };
 
+function photoSources(name: string, widths: number[]) {
+  return widths.map(width => `/home-photos/${name}-${width}.avif ${width}w`).join(", ");
+}
+
 function ArchivePrint() {
   const [index, setIndex] = useState(0);
   const photo = heroPhotos[index];
   return (
     <figure className="archive-print">
       <div className="print-image" key={photo.image}>
-        <Image src={"/summit-archive/" + photo.image + ".webp"} alt={photo.alt} fill sizes="(max-width: 720px) 45vw, 310px" />
+        <picture>
+          <source type="image/avif" srcSet={photoSources(photo.image, [384, 640])} sizes="(max-width: 720px) 45vw, 310px" />
+          <Image src={"/summit-archive/" + photo.image + ".webp"} alt={photo.alt} fill loading="eager" sizes="(max-width: 720px) 45vw, 310px" />
+        </picture>
       </div>
       <figcaption>
         <span aria-live="polite">
@@ -73,7 +80,11 @@ export default function Home() {
     <main>
       <div className="summit-opening">
         <section id="hero" className="stage">
-          <Image src="/bg_1.jpg" alt="" fill priority sizes="100vw" className="stage-photo"/>
+          <picture style={{display: "contents"}}>
+            <source media="(max-width: 600px) and (orientation: portrait)" type="image/avif" srcSet={photoSources("stage-mobile", [480, 800])} sizes="100vw" />
+            <source type="image/avif" srcSet={photoSources("stage", [768, 1440, 1920])} sizes="100vw" />
+            <Image src="/bg_1.jpg" alt="" fill loading="eager" fetchPriority="high" sizes="100vw" className="stage-photo"/>
+          </picture>
           <div className="wrap stage-content">
             <div className="stage-meta"><span>VNIT Nagpur</span><span>19th edition</span></div>
             <ArchivePrint />
@@ -91,7 +102,9 @@ export default function Home() {
       <section id="about" className="paper section"><div className="wrap about-grid">
         <div><p className="label">About the summit</p><h2>Built at<br/><em>VNIT Nagpur.</em></h2>
           <p className="intro">For three days, student teams take over the lecture halls, the expo lawns and the stage.</p></div>
-        <figure className="about-photograph"><Image src="/summit-archive/expo-visitors.webp" alt="Students walking between red exhibition tents on the tree-lined campus" width={1660} height={1107} sizes="(max-width: 720px) 90vw, 47vw"/>
+        <figure className="about-photograph"><picture>
+          <source type="image/avif" srcSet={photoSources("expo-visitors", [480, 800, 1440])} sizes="(max-width: 720px) 90vw, 47vw" />
+          <Image src="/summit-archive/expo-visitors.webp" alt="Students walking between red exhibition tents on the tree-lined campus" width={1660} height={1107} sizes="(max-width: 720px) 90vw, 47vw"/></picture>
           <figcaption>Between the stalls at Startup Expo, VNIT Nagpur.</figcaption></figure>
         <div className="institutions">{institutions.map((org, i) => <div className="institution" key={org.name}>
           <h3><button aria-expanded={institution === i} aria-controls={"institution-" + i} onClick={() => setInstitution(institution === i ? -1 : i)}>{org.name}<Plus className={institution === i ? "turned" : ""}/></button></h3>
