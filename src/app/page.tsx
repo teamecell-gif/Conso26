@@ -90,7 +90,7 @@ export default function Home() {
             <ArchivePrint />
             <div className="stage-title">
               <p>The Entrepreneurship Summit</p>
-              <h1>Consortium<span>’27</span></h1>
+              <h1><Image src="/consortium-27-wordmark.webp" alt="Consortium ’27" width={1500} height={258} unoptimized loading="eager" className="summit-wordmark" /></h1>
               <div className="hero-actions"><a className="action" href="#thematic-tracks">See the summit in photos <ArrowDown size={16}/></a>
                 <a className="journal-link" href="#schedule">Explore the programme <ArrowRight size={16}/></a></div>
             </div>
@@ -106,7 +106,7 @@ export default function Home() {
           <source type="image/avif" srcSet={photoSources("expo-visitors", [480, 800, 1440])} sizes="(max-width: 720px) 90vw, 47vw" />
           <Image src="/summit-archive/expo-visitors.webp" alt="Students walking between red exhibition tents on the tree-lined campus" width={1660} height={1107} sizes="(max-width: 720px) 90vw, 47vw"/></picture>
           <figcaption>Between the stalls at Startup Expo, VNIT Nagpur.</figcaption></figure>
-        <div className="institutions">{institutions.map((org, i) => <div className="institution" key={org.name}>
+        <div className="institutions"><Image src="/vnit-v3f.webp" alt="VNIT Nagpur and V3F" width={591} height={325} sizes="155px" className="v3f-logo" />{institutions.map((org, i) => <div className="institution" key={org.name}>
           <h3><button aria-expanded={institution === i} aria-controls={"institution-" + i} onClick={() => setInstitution(institution === i ? -1 : i)}>{org.name}<Plus className={institution === i ? "turned" : ""}/></button></h3>
           <div id={"institution-" + i} hidden={institution !== i}><p>{org.text}</p><a className="inline-link" href={org.link}>{org.label} <ArrowUpRight size={15}/></a></div>
         </div>)}</div>

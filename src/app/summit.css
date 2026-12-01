@@ -295,3 +295,6 @@
     .journal-image:hover img { transform: scale(1.025) }
   }
 }
+
+.summit-wordmark { display: block; width: min(100%, 900px); height: auto }
+.v3f-logo { display: block; width: 155px; height: auto; margin-bottom: 20px }

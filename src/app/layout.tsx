@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Consortium '27 | Central India's Largest E-Summit | E-Cell VNIT",
   description: "The Annual Entrepreneurship & Management Summit of Visvesvaraya National Institute of Technology (VNIT) Nagpur. 05-07 February 2027.",
   icons: {
-    icon: { url: "/consortium-mark.png", sizes: "128x128", type: "image/png" },
+    icon: { url: "/consortium-27-icon.png", sizes: "128x128", type: "image/png" },
   },
 };
 
