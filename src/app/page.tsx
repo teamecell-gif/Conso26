@@ -106,9 +106,11 @@ export default function Home() {
           <source type="image/avif" srcSet={photoSources("expo-visitors", [480, 800, 1440])} sizes="(max-width: 720px) 90vw, 47vw" />
           <Image src="/summit-archive/expo-visitors.webp" alt="Students walking between red exhibition tents on the tree-lined campus" width={1660} height={1107} sizes="(max-width: 720px) 90vw, 47vw"/></picture>
           <figcaption>Between the stalls at Startup Expo, VNIT Nagpur.</figcaption></figure>
-        <div className="institutions"><Image src="/vnit-v3f.webp" alt="VNIT Nagpur and V3F" width={591} height={325} sizes="155px" className="v3f-logo" />{institutions.map((org, i) => <div className="institution" key={org.name}>
+        <div className="institutions">{institutions.map((org, i) => <div className="institution" key={org.name}>
           <h3><button aria-expanded={institution === i} aria-controls={"institution-" + i} onClick={() => setInstitution(institution === i ? -1 : i)}>{org.name}<Plus className={institution === i ? "turned" : ""}/></button></h3>
-          <div id={"institution-" + i} hidden={institution !== i}><p>{org.text}</p><a className="inline-link" href={org.link}>{org.label} <ArrowUpRight size={15}/></a></div>
+          <div id={"institution-" + i} hidden={institution !== i}>
+            {org.name === "V3F VNIT Nagpur" && <Image src="/vnit-v3f.webp" alt="VNIT Nagpur and V3F" width={591} height={325} sizes="155px" className="v3f-logo" />}
+            <p>{org.text}</p><a className="inline-link" href={org.link}>{org.label} <ArrowUpRight size={15}/></a></div>
         </div>)}</div>
       </div></section>
 
